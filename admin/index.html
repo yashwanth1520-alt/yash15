@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailBridge Admin | Sales &amp; Product Monitor</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <header class="adm-header">
+    <a class="adm-brand" href="/admin/">
+      <img src="/logo.png" alt="RetailBridge Admin" class="adm-logo-wide">
+      <span class="adm-tag">Admin</span>
+    </a>
+    <div id="adminHeaderControls" class="adm-header-actions">
+      <button type="button" class="btn btn-outline theme-toggle-btn" id="admThemeToggleBtn">🌙 Dark</button>
+      <a class="btn btn-outline" href="/" id="admUserLoginNav">User Login</a>
+      <a class="btn btn-outline" href="/captain/" id="admCaptainLoginNav">Captain Login</a>
+    </div>
+  </header>
+
+  <main id="adminApp" class="adm-main">
+    <div class="adm-loading">Loading RetailBridge Admin...</div>
+  </main>
+
+  <nav id="adminBottomNav" class="adm-bottom-nav" hidden>
+    <button data-tab="overview" class="active">Sales &amp; Overview</button>
+    <button data-tab="requests">Product Requests <span id="admPendingBadge" class="badge" hidden>0</span></button>
+    <button data-tab="products">All Products</button>
+    <button data-tab="orders">Orders</button>
+    <button data-tab="users">Users &amp; Profile</button>
+  </nav>
+
+  <div id="adminToast" class="adm-toast" hidden></div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

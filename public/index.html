@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetailBridge | Wholesale made easier</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHomeLink">
+      <img src="/logo.png" alt="RetailBridge - Shop, Order, Deliver" class="brand-logo-wide">
+    </a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#products">Products</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <div class="nav-actions" id="navActions">
+      <button type="button" class="btn btn-outline theme-toggle-btn" id="themeToggleBtn">🌙 Dark</button>
+      <a class="btn btn-outline" href="/captain/" id="captainNav">Captain Login</a>
+      <a class="btn btn-outline" href="/admin/" id="adminNav">Admin Login</a>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="empty" style="padding:72px 20px;">Loading RetailBridge...</div>
+  </main>
+
+  <template id="landingTemplate">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE SMARTER WAY TO STOCK YOUR STORE</span>
+        <h1>Wholesale shopping.<br><em>Without the travel.</em></h1>
+        <p>Connect directly with trusted wholesalers, compare bulk prices and get everyday essentials delivered right to your shop.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" id="exploreBtn">Explore products <span>→</span></button>
+          <button class="btn btn-outline btn-large" id="joinBtn">Join RetailBridge</button>
+        </div>
+        <div class="trust">
+          <div class="avatars"><span>W</span><span>R</span><span>D</span></div>
+          <span>Built for local retailers and wholesalers</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image">
+          <div class="floating-card">
+            <span class="dot"></span>
+            <div><b>Shop delivery</b><small>Coming right to your door</small></div>
+            <strong>✓</strong>
+          </div>
+        </div>
+        <div class="stat-card"><b>Bulk buying,</b><span>made simple.</span></div>
+      </div>
+    </section>
+
+    <section class="benefits" id="features">
+      <div><span class="benefit-icon">↗</span><b>Wholesale prices</b><small>Compare offers from multiple suppliers.</small></div>
+      <div><span class="benefit-icon">▦</span><b>Bulk ordering</b><small>Buy the quantities your store needs.</small></div>
+      <div><span class="benefit-icon">⌖</span><b>Doorstep delivery</b><small>Save trips, time and transport costs.</small></div>
+      <div><span class="benefit-icon">✓</span><b>Trusted suppliers</b><small>Discover local wholesale partners.</small></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">EXPLORE THE MARKETPLACE</span>
+          <h2>Popular wholesale products</h2>
+          <p>Browse products before creating an account. Login is required to add items to your cart.</p>
+        </div>
+        <input id="searchBox" class="search" placeholder="Search products...">
+      </div>
+      <div id="productGrid" class="product-grid"><div class="empty">Loading products...</div></div>
+    </section>
+
+    <section class="section split" id="nearby">
+      <div>
+        <span class="eyebrow">GROW TOGETHER</span>
+        <h2>Your local wholesale network</h2>
+        <p>Discover suppliers in your area and build reliable business relationships. Share shop and delivery coordinates for accurate nearby fulfillment.</p>
+        <button class="btn btn-outline" id="nearbyJoin">Join the network</button>
+      </div>
+      <div class="network-card">
+        <div class="network-row"><span class="network-icon">🏪</span><div><b>Wholesalers</b><small>Showcase products and receive orders</small></div><span class="pill">Suppliers</span></div>
+        <div class="network-row"><span class="network-icon">🛒</span><div><b>Retailers</b><small>Find stock and order from your shop</small></div><span class="pill">Buyers</span></div>
+        <div class="network-note">📍 Share GPS location during address setup for accurate nearby Captain dispatch.</div>
+      </div>
+    </section>
+
+    <section class="section how" id="how">
+      <span class="eyebrow">SIMPLE FROM START TO FINISH</span>
+      <h2>Stock your store in 4 steps</h2>
+      <div class="steps">
+        <div><b>01</b><h3>Create an account</h3><p>Join as a retailer or wholesaler.</p></div>
+        <div><b>02</b><h3>Explore products</h3><p>Compare wholesale products and prices.</p></div>
+        <div><b>03</b><h3>Place your order</h3><p>Choose quantities, address and payment.</p></div>
+        <div><b>04</b><h3>Receive delivery</h3><p>Track your order to your shop.</p></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Ready to make wholesale easier?</h2>
+        <p>Bring your store closer to the suppliers you need.</p>
+      </div>
+      <button class="btn btn-white btn-large" id="ctaRegister">Create free account →</button>
+    </section>
+  </template>
+
+  <footer>
+    <a class="brand" href="#">
+      <img src="/logo.png" alt="RetailBridge" class="brand-logo-wide footer-logo">
+    </a>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#products">Products</a>
+      <a href="#how">How it works</a>
+    </div>
+    <span>© 2026 RetailBridge Platform</span>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>
